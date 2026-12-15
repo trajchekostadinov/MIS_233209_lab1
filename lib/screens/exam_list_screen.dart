@@ -2,31 +2,25 @@ import 'package:flutter/material.dart';
 
 import '../data/exams_data.dart';
 import '../models/exam.dart';
+import '../widgets/exam_card.dart';
 
-
-class ExamListScreen extends StatelessWidget{
-  const ExamListScreen({super.key}); // constructor
+class ExamListScreen extends StatelessWidget {
+  const ExamListScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final List<Exam> exams = [...examsData] // kopija od listata exams_data (Destrukturiranje object)
-      ..sort((a, b) => a.dateTime.compareTo(b.dateTime)); // sortira vremenski po rastecki redosled 
+    final List<Exam> exams = [...examsData]
+      ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
 
-    return Scaffold( // struktura na ekranot
-
+    return Scaffold(
       appBar: AppBar(
-        title: const Text('Распоред за испити - 233209'),
+        title: const Text('Распоред за испити - 221234'),
       ),
-
-
-      body: ListView.builder( // prikazuvanje lista na elementi
+      body: ListView.builder(
+        padding: const EdgeInsets.symmetric(vertical: 6),
         itemCount: exams.length,
         itemBuilder: (context, index) {
-          final exam = exams[index];
-          return ListTile(
-            title: Text(exam.subjectName),
-            subtitle: Text(exam.dateTime.toString()),
-          );
+          return ExamCard(exam: exams[index]);
         },
       ),
     );

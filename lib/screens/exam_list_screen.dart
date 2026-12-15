@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/exams_data.dart';
 import '../models/exam.dart';
+import '../widgets/exam_count_badge.dart';
 import '../widgets/exam_card.dart';
 
 class ExamListScreen extends StatelessWidget {
@@ -22,6 +23,12 @@ class ExamListScreen extends StatelessWidget {
         itemBuilder: (context, index) {
           return ExamCard(exam: exams[index]);
         },
+      ),
+       bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ExamCountBadge(count: exams.length),
+        ],
       ),
     );
   }

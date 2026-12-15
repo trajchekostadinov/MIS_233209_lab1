@@ -21,24 +21,29 @@ class ExamListScreen extends StatelessWidget {
       child: Text('Распоред за испити - 233209'),
   ),
 ),
-      body: ListView.builder(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        itemCount: exams.length,
-        itemBuilder: (context, index) {
-          final exam = exams[index];
-          return ExamCard(
-            exam: exam,
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => ExamDetailScreen(exam: exam),
-                ),
-              );
-            },
-          );
-        },
-      ),
+     body: Center(
+  child: ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 600),
+    child: ListView.builder(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      itemCount: exams.length,
+      itemBuilder: (context, index) {
+        final exam = exams[index];
+        return ExamCard(
+          exam: exam,
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => ExamDetailScreen(exam: exam),
+              ),
+            );
+          },
+        );
+      },
+    ),
+  ),
+),
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

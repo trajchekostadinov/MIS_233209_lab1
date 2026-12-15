@@ -30,88 +30,93 @@ class ExamDetailScreen extends StatelessWidget {
     return '$days дена, $hours часа';
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final bool isPast = exam.isPast;
-    final Color accent = isPast ? Colors.red.shade400 : Colors.green.shade600;
+    @override
+Widget build(BuildContext context) {
+  final bool isPast = exam.isPast;
+  final Color accent = isPast ? Colors.red.shade400 : Colors.green.shade600;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Exam details'),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              exam.subjectName,
-              style: Theme.of(context)
-                  .textTheme
-                  .headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 20),
-            _InfoRow(
-              icon: Icons.calendar_today,
-              label: 'Date',
-              value: _formattedDate,
-              color: accent,
-            ),
-            _InfoRow(
-              icon: Icons.access_time,
-              label: 'Time',
-              value: _formattedTime,
-              color: accent,
-            ),
-            _InfoRow(
-              icon: Icons.location_on,
-              label: 'Rooms',
-              value: exam.rooms.join(', '),
-              color: accent,
-            ),
-            const SizedBox(height: 24),
-            Card(
-              color: accent.withOpacity(0.12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-                side: BorderSide(color: accent),
+  return Scaffold(
+    appBar: AppBar(
+      title: const Text('Детали за испит'),
+    ),
+    body: Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 600),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                exam.subjectName,
+                style: Theme.of(context)
+                    .textTheme
+                    .headlineSmall
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    Icon(Icons.hourglass_bottom, color: accent, size: 32),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'Remaining time',
-                            style: TextStyle(fontWeight: FontWeight.w600),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            _remainingTime,
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: accent,
+              const SizedBox(height: 20),
+              _InfoRow(
+                icon: Icons.calendar_today,
+                label: 'Датум',
+                value: _formattedDate,
+                color: accent,
+              ),
+              _InfoRow(
+                icon: Icons.access_time,
+                label: 'Време',
+                value: _formattedTime,
+                color: accent,
+              ),
+              _InfoRow(
+                icon: Icons.location_on,
+                label: 'Простории',
+                value: exam.rooms.join(', '),
+                color: accent,
+              ),
+              const SizedBox(height: 24),
+              Card(
+                color: accent.withOpacity(0.12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: BorderSide(color: accent),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      Icon(Icons.hourglass_bottom, color: accent, size: 32),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Преостанато време',
+                              style: TextStyle(fontWeight: FontWeight.w600),
                             ),
-                          ),
-                        ],
+                            const SizedBox(height: 4),
+                            Text(
+                              _remainingTime,
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                                color: accent,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 }
 
 class _InfoRow extends StatelessWidget {

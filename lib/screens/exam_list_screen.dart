@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../data/exams_data.dart';
 import '../models/exam.dart';
-import '../widgets/exam_count_badge.dart';
 import '../widgets/exam_card.dart';
+import '../widgets/exam_count_badge.dart';
+import 'exam_detail_screen.dart';
 
 class ExamListScreen extends StatelessWidget {
   const ExamListScreen({super.key});
@@ -21,10 +22,21 @@ class ExamListScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 6),
         itemCount: exams.length,
         itemBuilder: (context, index) {
-          return ExamCard(exam: exams[index]);
+          final exam = exams[index];
+          return ExamCard(
+            exam: exam,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ExamDetailScreen(exam: exam),
+                ),
+              );
+            },
+          );
         },
       ),
-       bottomNavigationBar: Column(
+      bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           ExamCountBadge(count: exams.length),

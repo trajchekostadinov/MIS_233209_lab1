@@ -15,9 +15,12 @@ class ExamListScreen extends StatelessWidget {
       ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Распоред за испити - 233209'),
-      ),
+     appBar: AppBar(
+      title: const FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text('Распоред за испити - 233209'),
+  ),
+),
       body: ListView.builder(
         padding: const EdgeInsets.symmetric(vertical: 6),
         itemCount: exams.length,

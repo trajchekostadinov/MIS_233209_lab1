@@ -18,7 +18,7 @@ class ExamCountBadge extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
           decoration: BoxDecoration(
-            color: colorScheme.primary,
+            color: const Color.fromARGB(255, 255, 176, 58),
             borderRadius: BorderRadius.circular(30),
           ),
           child: Row(
@@ -31,7 +31,7 @@ class ExamCountBadge extends StatelessWidget {
                 style: TextStyle(
                   color: colorScheme.onPrimary,
                   fontWeight: FontWeight.bold,
-                  fontSize: 16,
+                  fontSize: 18,
                 ),
               ),
             ],

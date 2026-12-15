@@ -22,7 +22,7 @@ class ExamDetailScreen extends StatelessWidget {
     final Duration diff = exam.dateTime.difference(DateTime.now());
 
     if (diff.isNegative) {
-      return 'Испитот е веќе одржан';
+      return 'The exam has already taken place';
     }
 
     final int days = diff.inDays;
@@ -37,7 +37,7 @@ class ExamDetailScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Детали за испит'),
+        title: const Text('Exam details'),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

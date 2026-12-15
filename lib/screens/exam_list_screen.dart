@@ -16,7 +16,7 @@ class ExamListScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Распоред за испити - 221234'),
+        title: const Text('Распоред за испити - 233209'),
       ),
       body: ListView.builder(
         padding: const EdgeInsets.symmetric(vertical: 6),
